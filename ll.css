@@ -1,0 +1,70 @@
+  :root{
+      --bg:#ffffff; --ink:#1a1a1a; --muted:#5b5b5b;
+      --brand:#d14a7d; --brand-2:#ff69b4;
+      --surface:#fff; --radius:14px; --gap:1.25rem; --container:1120px;
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+      --shadow-lg:0 16px 40px rgba(0,0,0,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--ink);
+      background:linear-gradient(135deg,#fff1f7,#ffe6ef,#ffdcec,#ffd2e8);
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.6;
+    }
+    .container{max-width:var(--container); margin:0 auto; padding:0 1rem}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:10; background:var(--bg); box-shadow:var(--shadow)}
+    .bar{display:flex; align-items:center; justify-content:space-between; padding:.9rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem; text-decoration:none; color:var(--ink)}
+    .brand img{width:44px; height:44px; border-radius:50%; object-fit:cover}
+    .brand span{font-family:"Fira Sans",sans-serif; font-weight:700; letter-spacing:.2px}
+    nav a{ text-decoration:none; color:var(--ink); font-weight:600; padding:.45rem .7rem; border-radius:10px; transition:.15s; margin-left:.25rem }
+    nav a:hover{background:rgba(0,0,0,.06)}
+
+    /* Hero */
+    .hero{padding:3rem 0}
+    .hero__inner{display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center}
+    .hero h1{font-family:"Fira Sans",sans-serif; font-size:2.4rem; color:var(--brand); margin:0 0 1rem}
+    .hero p{color:var(--muted); max-width:56ch}
+    .cta{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem}
+    .btn{display:inline-block; text-decoration:none; padding:.7rem 1rem; border-radius:12px; background:var(--surface); border:1px solid rgba(0,0,0,.12); color:var(--ink); transition:transform .15s, box-shadow .15s}
+    .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+    .btn-primary{background:var(--brand); color:#fff; border-color:transparent}
+    .hero img{width:100%; border-radius:var(--radius); box-shadow:var(--shadow)}
+
+    /* Sections & grids */
+    .section{scroll-margin-top:90px}
+    .title{font-family:"Fira Sans",sans-serif; font-size:2rem; color:var(--brand); text-align:center; margin:0 0 1.2rem}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--gap)}
+    .product{background:var(--surface); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s}
+    .product:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg)}
+    .product img{width:100%; height:220px; object-fit:cover; display:block}
+    .product__body{padding:1rem; text-align:center}
+    .price{color:var(--brand); font-weight:700; margin:.25rem 0 .6rem}
+    .row{display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap}
+
+    /* CSS-only modal via :target */
+    .modal{position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; padding:1rem}
+    .modal:target{display:flex}
+    .modal__card{background:var(--surface); border-radius:16px; max-width:860px; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:1rem; overflow:hidden; box-shadow:var(--shadow-lg)}
+    .modal__img{width:100%; height:100%; object-fit:cover}
+    .modal__body{padding:1rem 1.2rem}
+    .modal__body h3{margin:.2rem 0 .4rem; font-family:"Fira Sans",sans-serif}
+    .modal__body p{color:var(--muted); margin:.2rem 0 .8rem}
+    .close{position:absolute; top:14px; right:16px; background:var(--surface); border:1px solid rgba(0,0,0,.12); border-radius:10px; padding:.35rem .6rem; text-decoration:none; color:var(--ink)}
+
+    /* Footer & utility */
+    footer{
+      background:rgba(0,0,0,.04); text-align:center; padding:1rem 0; color:var(--muted); margin-top:3rem
+    }
+    .to-top{
+      position:fixed; right:14px; bottom:16px; background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:10px; padding:.55rem .7rem; text-decoration:none; color:var(--ink); box-shadow:var(--shadow)
+    }
+
+    @media (max-width: 950px){
+      .hero__inner{grid-template-columns:1fr}
+      .modal__card{grid-template-columns:1fr}
+    }
